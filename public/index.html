@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bereken hoeveel pakken vloerpanelen je nodig hebt. Tel meerdere kamers op en reken met het vloeroppervlak, snijverlies en het aantal vierkante meters per pak.">
+  <title>Hoeveel pakken vloerpanelen heb je nodig? | SkilledContractors</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./calculator.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap brand"><span class="mark" aria-hidden="true">SC</span> SkilledContractors</div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Hoeveel pakken vloerpanelen heb je nodig?</h1>
+      <p>Tel de oppervlakken van je kamers op en bereken hoeveel pakken laminaat, klik-PVC of andere vloerpanelen je moet bestellen.</p>
+    </section>
+    <div class="calculator">
+      <form id="floor-calculator" novalidate>
+        <h2>Oppervlak per kamer</h2>
+        <p class="hint">Verdeel een L-vorm in rechthoeken. Trek bijvoorbeeld een vaste kast af als je daaronder geen panelen legt.</p>
+        <div id="rooms"></div>
+        <button id="add-room" class="add" type="button">Kamer toevoegen</button>
+        <fieldset class="material">
+          <legend>Verpakking en snijreserve</legend>
+          <div class="fields">
+            <label for="pack">Oppervlak per pak<span class="measure"><input id="pack" inputmode="decimal" value="2,22" required><span>m²</span></span></label>
+            <label for="reserve">Snijreserve<span class="measure"><input id="reserve" inputmode="decimal" value="8"><span>%</span></span></label>
+          </div>
+          <p class="hint">Neem het aantal m² per pak over van de verpakking of de productpagina.</p>
+        </fieldset>
+      </form>
+      <section class="result" aria-labelledby="result-title">
+        <h2 id="result-title">Aantal hele pakken</h2>
+        <div class="readout" aria-live="polite" aria-atomic="true"><strong id="packs">9</strong><span id="pack-label"> pakken</span></div>
+        <p class="status" id="status" aria-live="polite">Afgerond naar boven, inclusief 8% snijreserve.</p>
+        <dl aria-label="Berekening">
+          <div><dt>Netto vloeroppervlak</dt><dd id="net">17,1 m²</dd></div>
+          <div><dt>Oppervlak met reserve</dt><dd id="needed">18,47 m²</dd></div>
+          <div><dt>Oppervlak van hele pakken</dt><dd id="ordered">19,98 m²</dd></div>
+        </dl>
+        <a class="action" href="https://skilledcontractors.nl/nl/services/vloeren">Vergelijk vloerenleggers bij Skilled</a>
+        <noscript><p>Schakel JavaScript in om je eigen afmetingen door te rekenen.</p></noscript>
+      </section>
+    </div>
+    <section class="notes" aria-labelledby="tips-title">
+      <h2 id="tips-title">Van afmetingen naar bestelling</h2>
+      <div class="notes-grid">
+        <div><h3>Reken verschillende panelen apart uit</h3><p>Tel kamers alleen bij elkaar op als je er hetzelfde product legt. Reken een andere vloer, kleur of pakmaat apart uit.</p></div>
+        <div><h3>Pas de reserve aan op het legpatroon</h3><p>De ingevulde 8% is een instelbaar voorbeeld. Houd bij het kiezen van de reserve rekening met nissen, schuine randen, de legrichting en panelen die je over wilt houden voor reparaties.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">SkilledContractors</footer>
+  <template id="room-template">
+    <fieldset class="room">
+      <legend></legend>
+      <div class="fields dimensions">
+        <label data-field="length">Lengte<span class="measure"><input inputmode="decimal" required><span>m</span></span></label>
+        <label data-field="width">Breedte<span class="measure"><input inputmode="decimal" required><span>m</span></span></label>
+        <label data-field="omit">Aftrek<span class="measure"><input inputmode="decimal"><span>m²</span></span></label>
+      </div>
+      <button class="remove" type="button">Kamer verwijderen</button>
+    </fieldset>
+  </template>
+</body>
+</html>
